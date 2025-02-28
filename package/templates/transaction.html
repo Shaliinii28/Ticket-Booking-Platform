@@ -1,0 +1,76 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<style>
+    #transaction {
+      font-family: Arial, Helvetica, sans-serif;
+      border-collapse: collapse;
+      width: 100%;
+    }
+    
+    #transaction td, #customers th {
+      border: 1px solid #ddd;
+      padding: 8px;
+    }
+    
+    #transaction tr:nth-child(even){background-color: #f2f2f2;}
+	
+	#transaction tr:nth-child(odd){background-color: white;}
+    
+    #transaction tr:hover {background-color: #ddd;}
+    
+    #transaction th {
+      padding-top: 12px;
+      padding-bottom: 12px;
+      text-align: left;
+      background-color: yellowgreen;
+      color: white;
+    }
+    </style>
+<h1 style="width: 400px; padding: 5px; border-radius: 10px; text-align: center; margin-top: 20px;"> Transaction History</h1>
+<div class="content-section">
+    {% if record_found %}
+        <table id="transaction">
+            <tr>
+                <th>
+                S.No
+            </th>
+            <th>
+                Movie Name
+            </th>
+            <th>
+                Venue Name
+            </th>
+            <th>
+                Date
+            </th>
+            <th>
+                Timings
+            </th>
+            <th>
+                Number of Tickets
+            </th>
+            <th>
+                Amount Paid
+            </th></tr>
+            
+            {% for item in transaction_array %}
+            <tr>
+                <td>{{item['count']}}</td>
+                <td>{{item['movie_name']}}</td>
+                <td>{{item['venue_name']}}</td>
+                <td>{{item['date']}}</td>
+                <td>{{item['timings']}}</td>
+                <td>{{item['ticket_qty']}}</td>
+                <td>{{item['amount_paid']}}</td>
+            </tr>
+
+            {% endfor %}
+        </table>
+    {% endif %}
+
+    {% if record_found ==False %}
+    <h3>No Transaction History Found</h3>
+    {% endif %}
+</div>
+{% endblock %}

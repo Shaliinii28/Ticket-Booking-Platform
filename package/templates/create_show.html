@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1 style=" width: 400px; padding: 5px; border-radius: 10px;"> Welcome to the add show Page</h1>
+<div class="content-section" style="padding-top:50px; margin-bottom: 30px;">
+    <h3 style="animation: forwards;"> Here is the form to schedule new show</h3>
+    <form style="position: relative;background-color: white; padding: 25px; border-radius: 25px;" method="post" enctype="multipart/form-data">
+        <div class="input-group mb-3">
+            <label class="input-group-text" for="venue_name">Select Venue</label>
+            <select class="form-select" id="gender" name="venue_name" required>
+                {% for item in available_venues %}
+              <option value="{{item['venue_name']}}" required>{{item['venue_name']}}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="input-group mb-3">
+            <label class="input-group-text" for="movie_name">Select Movie</label>
+            <select class="form-select" id="gender" name="movie_name" required>
+                {% for item in available_movies %}                
+              <option value="{{item['name']}}" required>{{item['name']}}</option>
+              {% endfor %}
+            </select>
+          </div>
+        <div class="mb-3">
+            <label for="venue_address" class="form-label">Start Time</label>
+            <input type="number" class="form-control" id="address" name="start_time" value="" required>
+        </div>
+        <div class="mb-3">
+            <label for="venue_city" class="form-label">End Time</label>
+            <input type="number" class="form-control" id="venue_city" name="end_time" value="" required>
+        </div>
+        <div class="mb-3">
+            <label for="capacity" class="form-label">Date</label>
+            <input type="date" class="form-control" id="capacity" name="date" value="" required>
+        </div>
+        <div class="mb-3">
+            <label for="capacity" class="form-label">Price</label>
+            <input type="number" class="form-control" id="capacity" name="price" value="" required>
+        </div>
+        <div class="mb-3">
+            <input type="submit" value="Submit" style="padding: 5px; background-color: #6495ed; border-radius: 10px; padding-left: 20px; padding-right: 20px;">
+        </div>
+
+    </form> 
+</div>
+{% endblock %}

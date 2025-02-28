@@ -1,0 +1,22 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div style="aligin=items: center; justify-content: center; text-align: center; font-size: 18px; width: 800px; margin-top: 40px; margin-bottom: 40px;">
+    <img src="/static/congratulations.png" width="70%" height="70%" style="margin-bottom: 20px;">
+    
+    <div class="content-section">
+        <p> Congratulations {{ticket_details['salutation']}} {{ticket_details['user_name']}}. Your tickets for the movie {{ticket_details['movie_name']}} have been booked successfully. Please find the ticket details below:</p>
+        <div class="content-section" style="border: 2px solid black; padding-bottom: 25px; text-align: left; padding-left: 30px; padding-right: 30px; width: 400px; margin-left: 200px; margin-bottom: 40px; align-items: center; background-color: white">
+            <div class="card-body">
+                <h5 class="card-title" style="font-size: 25px; padding-top: 20px; text-align: center">Ticket Details</h5>
+                <p class="card-text"><strong>User Name: </strong>{{ticket_details['user_name']}}</p>
+                <p class="card-text"><strong>Movie: </strong>{{ticket_details['movie_name']}}</p>
+                <p class="card-text"><strong>Venue Name: </strong>{{ticket_details['venue_name']}}</p>
+                <p class="card-text"><strong>Venue Address: </strong>{{ticket_details['venue_address']}}</p>
+                <p class="card-text"><strong>Show Date and Timings: </strong>{{ticket_details['date']}} {{ticket_details['timings']}}</p>
+                <p class="card-text"><strong>Amount Paid: </strong>{{ticket_details['total_amount']}}</p>
+            </div>
+        </div>
+    </div>
+    <button type="button" class="btn btn-light"><a href = '/{{user_id}}/explore' style="color: black; padding: 10px; padding-top: 10px;">Go Back</a></button>
+</div>
+{% endblock %}

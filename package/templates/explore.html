@@ -1,0 +1,105 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1 style=" width: 600px; padding: 5px; border-radius: 10px; margin-top: 10px;"> Welcome to the Movies Page</h1>
+<div class="content-section" style="padding-top:50px;">
+    <p style="background-color: azure; padding: 5px; font-size: 25px; border-radius: 5px; padding-left: 20px;"><b> Welcome {{user_name}} !</b></p>
+</div>
+<div class="list-group">
+  <a href="/user_details/{{user_id}}" class="list-group-item list-group-item-action">View Account Details</a>
+  <a href="/update_user_details/{{user_id}}" class="list-group-item list-group-item-action">Update Account Details</a>
+  <a href="/delete_user_account/{{user_id}}" class="list-group-item list-group-item-action">Delete Account</a>
+  <a href="/transaction_history/{{user_id}}" class="list-group-item list-group-item-action">View Transaction History</a>
+</div>
+<button type="button" class="btn btn-light" style="padding: 5px; background-color: #6495ed; border-radius: 10px; padding-left: 20px; padding-right: 20px; margin-top: 10px;"><a href = "/" style="color: black;">Logout</a></button>
+<h4 style="color: black; text-align: center; border-radius: 5px; margin-top: 20px; padding: 10px;">Start searching for desired movie shows</h4>
+<br>
+<div class ='container'>
+    <form method="get" action="/{{user_id}}/explore">
+        <div class="row">
+            <div class="col">
+                <div class="input-group mb-3">
+                    <label class="input-group-text" for="movie">Select Movie</label>
+                    <select class="form-select" id="movie" name="movie">
+                      <option selected>All </option>
+                      {% for item in movie_list %}
+                        <option value="{{item}}">{{item}}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+            </div>
+            <div class="col">
+                <div class="input-group mb-3">
+                    <label class="input-group-text" for="city">Select City</label>
+                    <select class="form-select" id="city" name="city">
+                      <option selected>All </option>
+                      {% for item in city_list %}
+                        <option value="{{item}}">{{item}}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+            </div>
+            <div class="col">
+                <div class="input-group mb-3">
+                    <label class="input-group-text" for="date">Select date</label>
+                    <select class="form-select" id="date" name="date">
+                      <option selected>All </option>
+                      {% for item in date_list %}
+                        <option value="{{item}}">{{item}}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+            </div>
+            <div class="col">
+                <div class="mb-3">
+                    <input type="submit" value="Go" style="padding: 5px; background-color: #6495ed; border-radius: 10px; padding-left: 20px; padding-right: 20px;" class="submit">
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+{% if search_flag %}
+{% if show_found_flag %}
+<div class="content-section">
+    <h3> Search Results</h3>
+    {% for show_info in show_information_array %}
+    <div class="card mb-3" style="max-width: 600px; padding: 25px; border-radius: 25px;">
+        <div class="row no-gutters">
+          <div class="col-md-4">
+            <img src="/static/movie_posters/{{show_info['movie_poster']}}" class="card-img" alt="...">
+          </div>
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="card-title">{{show_info['movie_name']}}</h5>
+              <p class="card-text">{{show_info['movie_description']}}</p>
+              <p class="card-text"><strong>Venue Name: </strong>{{show_info['venue_name']}}</p>
+              <p class="card-text"><strong>Venue Address: </strong>{{show_info['venue_address']}}</p>
+              <p class="card-text"><strong>Venue Area: </strong>{{show_info['venue_area']}}</p>
+              <p class="card-text"><strong>Movie Rating: </strong>{{show_info['rating']}}</p>
+              <p class="card-text"><strong>Movie Duration: </strong>{{show_info['duration']}} minutes</p>
+              <p class="card-text"><strong>Language: </strong>{{show_info['language']}}</p>
+              <p class="card-text"><strong>Ticket Price: </strong>{{show_info['price']}}</p>
+              <p class="card-text"><strong>Availability: </strong>{{show_info['available_tickets']}}</p>
+              <p class="card-text"><strong>Show Date and Timings: </strong>{{show_info['date']}} {{show_info['timings']}}</p>
+              {% if show_info['availability_flag'] %}
+              <button type="button" class="btn btn-primary"><a href = "/booking/{{user_id}}/{{show_info['show_id']}}" style="color: black;">Book Tickets</a></button>
+              {% endif %}
+              {% if show_info['availability_flag'] == False %}
+              <p class="card-text">Show Full</p>
+              {% endif %}
+              
+              <p class="card-text"><strong>Show Date and Timings: </strong>{{show_info['date']}} {{show_info['timings']}}</p>
+              <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    {% endfor %}
+</div>
+{% endif %}
+{% if show_found_flag == False %}
+<h3> No Results Found. Please try another set of options.</h3>
+{% endif %}
+{% endif %}
+<button type="button" class="btn btn-light" style="padding: 5px; background-color: #6495ed; border-radius: 10px; padding-left: 20px; padding-right: 20px; margin-top: 10px;"><a href = "/" style="color: black;">Logout</a></button>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1 style=" width: 600px; padding: 5px; border-radius: 10px; margin-top: 10px;"> Welcome to the Analytics Page</h1>
+<div class="content-section">
+    <h2 style=" width: 500px; padding: 5px; border-radius: 10px; text-align: center; margin-top: 10px;">City Wise Revenue Collection </h2>
+    <img src="/static/analytics/city_wise.png" style="height: fit-content; width: fit-content; border-radius: 20px;">
+    <h2 style=" width: 500px; padding: 5px; border-radius: 10px; text-align: center; margin-top: 10px;">Venue Wise Revenue Collection </h2>
+    <img src="/static/analytics/venue_wise.png" style="height: fit-content; width: fit-content; border-radius: 20px;">
+    <h2 style=" width: 500px; padding: 5px; border-radius: 10px; text-align: center; margin-top: 10px;">Movie Wise Revenue Collection </h2>
+    <img src="/static/analytics/movie_wise.png" style="height: fit-content; width: fit-content; border-radius: 20px;">
+    <h2 style=" width: 500px; padding: 5px; border-radius: 10px; text-align: center; margin-top: 10px;">Movie Language Popularity </h2>
+    <img src="/static/analytics/language_wise.png" style="height: fit-content; width: fit-content; border-radius: 20px;">
+</div>
+<button type="button" class="btn btn-light" style="color: black; margin-top: 20px; margin-bottom: 30px; border-radius: 10px; padding-left: 20px; padding-right: 20px; background-color: green;"><a href = "/administrator" style="color: white;">Go Back</a></button>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1 style=" width: 400px; padding: 5px; border-radius: 10px;"> Welcome to the Venue Update Page</h1>
+<div class="content-section" style="margin-bottom: 30px;">
+    <h3 style="animation: forwards;"> Here is the form to update {{venue_data['venue_name']}}</h3>
+    <form style="position: relative;background-color: white; padding: 25px; border-radius: 25px;" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="Name" class="form-label">Venue Name</label>
+            <input type="text" class="form-control" id="venue_name" name="venue_name" value="{{venue_data['venue_name']}}">
+        </div>
+        <div class="mb-3">
+            <label for="Venue Area" class="form-label">Venue Area</label>
+            <input type="text" class="form-control" id="area" name="area" value="{{venue_data['venue_area']}}">
+        </div>
+        <div class="mb-3">
+            <label for="venue_address" class="form-label">Venue address</label>
+            <input type="text" class="form-control" id="address" name="venue_address" value="{{venue_data['venue_address']}}">
+        </div>
+        <div class="mb-3">
+            <label for="venue_city" class="form-label">Venue City</label>
+            <input type="text" class="form-control" id="venue_city" name="city" value="{{venue_data['venue_city']}}">
+        </div>
+        <div class="mb-3">
+            <label for="capacity" class="form-label">Theatre Seating Capacity</label>
+            <input type="number" class="form-control" id="capacity" name="capacity" value="{{venue_data['venue_capacity']}}">
+        </div>
+        <div class="mb-3">
+            <input type="submit" value="Submit" style="padding: 5px; background-color: #6495ed; border-radius: 10px; padding-left: 20px; padding-right: 20px;">
+        </div>
+
+    </form> 
+</div>
+{% endblock %}

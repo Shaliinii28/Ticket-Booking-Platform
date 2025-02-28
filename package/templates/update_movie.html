@@ -1,0 +1,37 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1 style=" width: 400px; padding: 5px; border-radius: 10px;"> Welcome to the Movie Update Page</h1>
+<div class="content-section" style="margin-bottom: 30px;">
+    <h3 style="animation: forwards;"> Here is the form to update {{movie_data['movie_name']}}</h3>
+    <form style="position: relative;background-color: white; padding: 25px; border-radius: 25px;" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="Name" class="form-label">Movie Name</label>
+            <input type="text" class="form-control" id="movie_name" name="name" value="{{movie_data['movie_name']}}">
+        </div>
+        <div class="mb-3">
+            <label for="Movie Description" class="form-label">Movie Description</label>
+            <input type="text" class="form-control" id="area" name="description" value="{{movie_data['movie_description']}}">
+        </div>
+        <div class="mb-3">
+            <label for="duration" class="form-label">Movie Duration in Minutes</label>
+            <input type="text" class="form-control" id="address" name="duration" value="{{movie_data['duration']}}">
+        </div>
+        <div class="mb-3">
+            <label for="rating" class="form-label">Movie Rating</label>
+            <input type="number" class="form-control" id="rating" name="rating" value="{{movie_data['movie_rating']}}">
+        </div>
+        <div class="mb-3">
+            <label for="language" class="form-label">Language</label>
+            <input type="text" class="form-control" id="capacity" name="language" value="{{movie_data['language']}}">
+        </div>
+        <div class="mb-3">
+            <label for="movie_poster" class="form-label">Upload Movie Poster</label>
+            <input type="file" class="form-control" id="pic" name="movie_poster" accept="image/*" required>
+        </div>
+        <div class="mb-3">
+            <input type="submit" value="Submit" style="padding: 5px; background-color: #6495ed; border-radius: 10px; padding-left: 20px; padding-right: 20px;">
+        </div>
+
+    </form> 
+</div>
+{% endblock %}

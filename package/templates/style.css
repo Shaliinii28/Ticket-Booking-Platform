@@ -1,0 +1,123 @@
+header {
+	width: 100vw;
+	height: 100vh;
+	background-position: bottom;
+	background-size: cover;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+a {
+	text-decoration: none;
+}
+
+ul{
+	list-style: none;
+}
+
+.logo {
+	top: 0px;
+	left: 15px;
+	padding: 10px;
+	color: black;
+	position: relative;
+	width: 6%;
+	height: 6%;
+}
+
+.navbar{
+	position: fixed;
+	width: 100%;
+	top: 0;
+	left: 0;
+	right: 20px;
+	display: flex;
+	justify-content: space-between;
+	color: black;
+	padding: 10px;
+	align-items: center;
+	background-color: #bfdbfe;
+	padding-right: 30px;
+}
+
+.nav-links{
+	left: 10%;
+	display: flex;
+	position: fixed;
+	align-items: center;
+	color: black;
+}
+
+.nav-links li{
+	padding:10px;
+}
+
+.active{
+	color: black;
+	text-decoration: none;
+	padding: 10px;
+	font-size: 3vmin;
+}
+
+.active:hover {
+	color: black;
+	background-color: pink;
+	transition: 0.5s;
+}
+
+.search-bar{
+	top: 50%;
+	left: 90%;
+	background: pink;
+	height: 50px;
+	border-radius: 50px;
+	align-items: center;
+	
+}
+.search-bar input{
+	border:none;
+	background: none;
+	outline:none;
+	float:left;
+	padding: 0;
+	color: black;
+	font-size: 18px;
+	transition: 0.4s;
+	line-height: 50px;
+	width: 0px;
+	align-items: center;
+	justify-content: center;
+}
+		
+.search-bar button{
+	color: white;
+	float: right;
+	width: 50px;
+	height: 50px;
+	border-radius: 50%;
+	background: black;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	transition: 0.6s;
+}
+		
+.search-bar:hover > input {
+	width: 300px;
+	padding-left: 25px;
+	padding-right: 10px;
+}
+
+.search-bar:hover > button {
+	background: white;
+}
+.search-bar input::placeholder{
+	color: gray;
+	padding-left: 0px;
+	align-items: center;
+}
+.search-bar button i{
+	font-size: 22px;
+	color: gray;
+}

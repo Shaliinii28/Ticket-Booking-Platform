@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1 style="width: 700px; padding: 5px; border-radius: 10px; text-align: center; margin-top: 10px;"> Welcome to the Administrator Page</h1>
+<div class="list-group">
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul class=flashes>
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+    <a href="/show_management" class="list-group-item list-group-item-action">Show Management</a>
+    <a href="/movie_management" class="list-group-item list-group-item-action">Movie Management</a>
+    <a href="/venue_management" class="list-group-item list-group-item-action">Venue Management</a>
+    <a href="/analytics" class="list-group-item list-group-item-action">Analytics</a>
+  </div>
+
+  <button type="button" class="btn btn-light" style=" background-color: #6495ed; border-radius: 10px; padding-left: 20px; padding-right: 20px; margin-top: 10px;"><a href = "/" style="color: black; ">Logout</a></button>
+{% endblock %}

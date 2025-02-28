@@ -1,0 +1,24 @@
+python -m venv flask-env
+
+flask-env\Scripts\activate
+
+python -m venv venv
+
+venv\Scripts\activate
+
+g++ -o pla_visualization main2.cpp -I"C:\MinGW\include\GLFW\glfw3.h" -L"C:\MinGW\lib\glfw3.lib" -lglfw3 -lopengl32 -lgdi32 -static-libstdc++ -static-libgcc
+
+g++ -o pla_visualization main2.cpp -I"C:\MinGW\include\GLFW\" -L"C:\MinGW\lib\" -lglfw3 -lopengl32 -lgdi32 -static-libstdc++ -static-libgcc
+
+C:\MinGW\lib
+
+
+g++ -o pla_visualization main2.cpp -I"C:\MinGW\include\GLFW" -L"C:\MinGW\lib" -lglfw3 -lopengl32 -lgdi32 -static-libstdc++ -static-libgcc
+
+g++ -o minimal_glfw main3.cpp -I"C:\MinGW\include\GLFW" -L"C:\MinGW\lib" -lglfw3 -lopengl32 -lgdi32
+
+Final: 
+
+g++ -g --std=c++17 -I../include -L../lib ../src/glad.c main.cpp -lmingw32 -lglfw3dll -o main -mconsole
+
+g++ -g --std=c++17 -I../include -L../lib ../src/glad.c main2.cpp -lmingw32 -lglfw3dll -lstdc++ -o main -mconsole

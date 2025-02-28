@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<div class="content-section" style="padding-top:100px; justify-content: space-between; display: flex;">
+    <div class="list-group" style="padding: 25px; border-radius: 20px; width: 400px; align-items: center; text-align: center; ">
+        <a href="{{url_for('login')}}" class="list-group-item list-group-item-action" style="height: 100px; padding-top: 40px;">User Login</a>
+	</div>
+	<div class="list-group" style="padding: 25px; border-radius: 20px; width: 400px; align-items: center; text-align: center;">
+        <a href="{{url_for('register')}}" class="list-group-item list-group-item-action" style="height: 100px; padding-top: 40px">New User Registration</a>
+	</div>
+	<div class="list-group" style="padding: 25px; border-radius: 20px; width: 400px; align-items: center; text-align: center;">
+        <a href="/admin_login" class="list-group-item list-group-item-action" style="height: 100px; padding-top: 40px;">Administrator Login</a>
+      </div>
+
+</div>
+{% endblock %}

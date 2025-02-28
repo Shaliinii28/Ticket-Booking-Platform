@@ -1,0 +1,47 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1 style=" width: 700px; padding: 5px; border-radius: 10px;  margin-top: 10px;"> Welcome to the Show Management Page</h1>
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul class=flashes>
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+{% if show_found_flag %}
+<div class="content-section" style="padding-top:50px;">
+    <h3 style=" white; width: 700px; padding: 5px; border-radius: 10px; text-align: center;"> Search Results</h3>
+    {% for venue_info in running_shows %}
+    <div class="card mb-3" style="max-width: 540px;">
+        <div class="row no-gutters">
+          <div class="col-md-8" style="border-radius: 25px; padding: 25px;">
+            <div class="card-body">
+              <h5 class="card-title">{{venue_info['movie_name']}}</h5>
+              <p class="card-text"><strong>Venue Name: </strong>{{venue_info['venue_name']}}</p>
+              <p class="card-text"><strong>Start Time: </strong>{{venue_info['start_time']}}</p>
+              <p class="card-text"><strong>End Time: </strong>{{venue_info['end_time']}}</p>
+              <p class="card-text"><strong>Date: </strong>{{venue_info['date']}}</p>
+              <p class="card-text"><strong>Ticket Price: </strong>{{venue_info['price']}}</p>
+              <p class="card-text"><strong>Total Tickets: </strong>{{venue_info['total_tickets']}}</p>
+              <p class="card-text"><strong>Available Tickets: </strong>{{venue_info['available_tickets']}}</p>
+            </div>
+            <button type="button" class="btn btn-primary"><a href = "/update_show/{{venue_info['show_id']}}" style="color: black;">Modify Show Details</a></button>
+            <button type="button" class="btn btn-danger"><a href = "/delete_show/{{venue_info['show_id']}}" style="color: black;">Delete Show</a></button>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if show_found_flag == False %}
+<h3>No Show Found</h3>
+<br>
+{% endif %}
+<h3>Click here to add new Show</h3>
+<button type="button" class="btn btn-success"><a href = "/create_show" style="color: black;">Add Show</a></button>
+<button type="button" class="btn btn-light"><a href = "/administrator" style="color: black;">Go Back</a></button>
+{% endblock %}
+

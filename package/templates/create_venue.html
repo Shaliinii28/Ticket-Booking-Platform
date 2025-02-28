@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1 style=" width: 400px; padding: 5px; border-radius: 10px;"> Welcome to the add Venue Page</h1>
+<div class="content-section">
+
+    <form style="position: relative;background-color: white; padding: 25px; border-radius: 25px;" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="Name" class="form-label">Venue Name</label>
+            <input type="text" class="form-control" id="venue_name" name="venue_name" value="" required>
+        </div>
+        <div class="mb-3">
+            <label for="Venue Area" class="form-label">Venue Area</label>
+            <input type="text" class="form-control" id="area" name="area" value="" required>
+        </div>
+        <div class="mb-3">
+            <label for="duration" class="form-label">Venue City</label>
+            <input type="text" class="form-control" id="city" name="city" value="" required>
+        </div>
+        <div class="mb-3">
+            <label for="rating" class="form-label">Venue Capacity</label>
+            <input type="number" class="form-control" id="capacity" name="capacity" value="" required>
+        </div>
+        <div class="mb-3">
+            <label for="language" class="form-label">Venue Address</label>
+            <input type="text" class="form-control" id="venue_address" name="venue_address" value="" required>
+        </div>
+        <div class="mb-3">
+            <input type="submit" value="Submit" style="padding: 5px; background-color: #6495ed; border-radius: 10px; padding-left: 20px; padding-right: 20px;">
+        </div>
+
+    </form> 
+</div>
+{% endblock %}

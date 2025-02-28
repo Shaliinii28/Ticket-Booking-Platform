@@ -1,0 +1,43 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h1 style=" width: 700px; padding: 5px; border-radius: 10px; ; margin-top: 10px;"> Welcome to the Venue Management Page</h1>
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul class=flashes>
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+{% if venue_found_flag %}
+<div class="content-section">
+    <h3 style=" width: 550px; padding: 5px; border-radius: 10px; text-align: center; margin-top: 10px;"> Search Results</h3>
+    {% for venue_info in present_venues %}
+    <div class="card mb-3" style="max-width: 540px; border-radius: 25px; padding: 25px;"">
+        <div class="row no-gutters">
+          <div class="col-md-8">
+            <div class="card-body">
+              <h5 class="card-title">{{venue_info['venue_name']}}</h5>
+              <p class="card-text"><strong>Venue Area: </strong>{{venue_info['venue_area']}}</p>
+              <p class="card-text"><strong>Venue City: </strong>{{venue_info['venue_city']}}</p>
+              <p class="card-text"><strong>Venue Address: </strong>{{venue_info['venue_address']}}</p>
+              <p class="card-text"><strong>Venue Capacity: </strong>{{venue_info['venue_capacity']}}</p>
+            </div>
+            <button type="button" class="btn btn-primary"><a href = "/update_venue/{{venue_info['venue_id']}}" style="color: black;">Modify Venue Details</a></button>
+            <button type="button" class="btn btn-danger"><a href = "/delete_venue/{{venue_info['venue_id']}}" style="color: black;">Delete Venue</a></button>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if venue_found_flag == False %}
+<h3>No Venue Found</h3>
+<br>
+{% endif %}
+<h3 style="background-color: white; width: 400px; padding: 5px; border-radius: 10px;">Click here to add new Venue</h3>
+<button type="button" class="btn btn-success"><a href = "/create_venue" style="color: black;">Add Venue</a></button>
+<button type="button" class="btn btn-light"><a href = "/administrator" style="color: black;">Go Back</a></button>
+{% endblock %}
